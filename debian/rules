@@ -1,0 +1,22 @@
+#!/usr/bin/make -f
+# -*- makefile -*-
+export DH_VERBOSE=1
+
+%:
+	dh $@
+
+override_dh_auto_configure:
+	# Enable Flutter Linux desktop
+	flutter config --enable-linux-desktop
+	cd ui/flutter && flutter pub get
+
+override_dh_auto_build:
+	cd ui/flutter && flutter build linux --release
+
+override_dh_auto_install:
+	# Install the Flutter Linux bundle
+	mkdir -p $(CURDIR)/debian/gopeed/usr/lib/gopeed
+	mkdir -p $(CURDIR)/debian/gopeed/usr/bin
+	mkdir -p $(CURDIR)/debian/gopeed/usr/share/applications
+	cp -r ui/flutter/build/linux/*/release/bundle/* $(CURDIR)/debian/gopeed/usr/lib/gopeed/
+	ln -sf /usr/lib/gopeed/gopeed $(CURDIR)/debian/gopeed/usr/bin/gopeed

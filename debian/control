@@ -1,0 +1,27 @@
+Source: gopeed
+Section: utils
+Priority: optional
+Maintainer: Tong Sun <suntong001@users.sourceforge.net>
+Build-Depends: debhelper-compat (= 13),
+               clang,
+               cmake,
+               ninja-build,
+               pkg-config,
+               libgtk-3-dev,
+               libstdc++-6-dev,
+               libsecret-1-dev,
+               libjsoncpp-dev,
+               curl,
+               git,
+               flutter
+Standards-Version: 4.6.2
+Homepage: https://gopeed.com
+Vcs-Git: https://github.com/GopeedLab/gopeed.git
+Vcs-Browser: https://github.com/GopeedLab/gopeed
+
+Package: gopeed
+Architecture: amd64 arm64
+Depends: ${misc:Depends}, ${shlibs:Depends}
+Description: A fast, modern download manager (HTTP, BitTorrent, Magnet, ED2K)
+ Gopeed (full name Go Speed) is a high-speed downloader developed with
+ Golang + Flutter. It supports HTTP, BitTorrent, Magnet, and ED2K protocols.
